@@ -1,49 +1,4 @@
-let testInput1 =
-    "#...#
-.....
-.....
-.....
-#...#" // 0,0->0 0,4->4 4,0->20 4,4->24
-
-let testInput2 =
-    "#.#.#
-.....
-#.#.#
-.....
-#.#.#"
-
-let testInput3 =
-    ".#...
-....#
-.....
-#....
-...#." //0,1 1,4 3,0 4,3
-
-let testInput4 =
-    "..#..
-.....
-#...#
-.....
-..#.." //0,2 2,0 2,4 4,2
-
-let testInput5 =
-    "#.###
-.##.#
-##.##
-.#.#.
-.##.#"
-
-let testInput6 =
-    "#######
-#######
-#######
-#######
-#######
-#######
-#######"
-
-let input =
-    System.IO.File.ReadAllText $"{__SOURCE_DIRECTORY__}/inputs/day03.txt"
+let input = System.IO.File.ReadAllText $"{__SOURCE_DIRECTORY__}/inputs/day03.txt"
 
 let size = input.Split "\n" |> Array.length
 
@@ -122,14 +77,20 @@ let rec findSquares (data: (int * int) array) (squares: Square array) =
 
 let squares =
     findSquares data Array.empty
-
-let count =
-    squares
     |> Array.filter (fun s ->
         s.TopLeft.IsSome
         && s.TopRight.IsSome
         && s.BottomLeft.IsSome
         && s.BottomRight.IsSome)
+
+let c1 =
+    squares
+    |> Array.filter (fun s ->
+        match s.TopLeft, s.TopRight with
+        | Some(x, _), Some(x', _) when x = x' -> true
+        | _ -> false)
     |> Array.length
 
-printfn "Squares: %i" count
+let c2 = squares |> Array.length
+
+printfn "%i, %i" c1 c2
